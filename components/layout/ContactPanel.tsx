@@ -9,7 +9,7 @@ export default function ContactPanel() {
         <Reveal>
           <h2 className="title-lg max-w-[18ch]">Have a project or a role in mind?</h2>
           <p className="mt-5 max-w-[46ch] text-lg text-white/75">
-            I&apos;m open to full time, contract and freelance work.
+            I&apos;m open for collaboration and work.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
             <Link href="/contact" className="button button-light">

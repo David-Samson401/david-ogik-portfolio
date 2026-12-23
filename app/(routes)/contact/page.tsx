@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with David Ogik, a frontend developer in Nairobi open to full time, contract and freelance work.",
+    "Get in touch with David Ogik, a frontend developer in Nairobi open for collaboration and work.",
 };
 
 export default function ContactPage() {
@@ -18,7 +18,7 @@ export default function ContactPage() {
           className="rise mt-6 max-w-[46ch] text-lg text-soft sm:text-xl"
           style={{ "--delay": "80ms" } as React.CSSProperties}
         >
-          I&apos;m open to full time, contract and freelance work. Tell me what
+          I&apos;m open for collaboration and work. Tell me what
           you&apos;re building and where I could help.
         </p>
       </section>
