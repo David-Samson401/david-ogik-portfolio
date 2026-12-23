@@ -1,35 +1,56 @@
 import type { Metadata } from "next";
-import ContactForm from "@/components/sections/contact/ContactForm";
+import ContactForm from "@/components/contact/ContactForm";
+import CopyEmail from "@/components/contact/CopyEmail";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact | David Ogik",
+  title: "Contact",
   description:
-    "Get in touch with David Ogik, frontend developer open to freelance, full time, and contract opportunities. Based in Kenya, working with teams worldwide.",
+    "Get in touch with David Ogik, a frontend developer in Nairobi open to full time, contract and freelance work.",
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen">
-      {/* Header */}
-      <section className="relative isolate overflow-hidden border-b border-border/60 pt-14 sm:pt-20 pb-10 sm:pb-14">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-primary/3 blur-[100px]" />
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-primary">Get in Touch</p>
-          <h1 className="mt-2 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-            Let&apos;s Connect
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            Interested in working together? Reach out through any of these
-            channels. I&apos;m always excited to discuss new projects and
-            opportunities.
+    <>
+      <section className="bg-mango">
+        <div className="shell pb-14 pt-10 sm:pb-20 sm:pt-16">
+          <h1 className="display text-5xl sm:text-7xl">Say hello</h1>
+          <p className="mt-5 max-w-[46ch] text-xl leading-snug">
+            I&apos;m open to full time, contract and freelance work. Tell me what
+            you&apos;re building and where I could help.
           </p>
         </div>
       </section>
 
-      <ContactForm />
-    </main>
+      <div className="shell grid gap-16 py-16 sm:py-24 lg:grid-cols-[3fr_2fr] lg:gap-24">
+        <section aria-labelledby="form-title">
+          <h2 id="form-title" className="text-2xl font-bold tracking-tight">
+            Send a message
+          </h2>
+          <ContactForm />
+        </section>
+
+        <section aria-labelledby="elsewhere-title" className="text-lg">
+          <h2 id="elsewhere-title" className="text-2xl font-bold tracking-tight">
+            Or reach me directly
+          </h2>
+          <a href={`mailto:${site.email}`} className="link mt-6 inline-block break-all py-1 font-semibold">
+            {site.email}
+          </a>
+          <CopyEmail />
+          <ul className="mt-6 space-y-2 font-semibold">
+            <li>
+              <a href={site.linkedin} className="link inline-block py-1">LinkedIn</a>
+            </li>
+            <li>
+              <a href={site.github} className="link inline-block py-1">GitHub</a>
+            </li>
+          </ul>
+          <p className="mt-8 max-w-[40ch] text-soft">
+            I&apos;m in Nairobi (UTC+3) and usually reply within a day.
+          </p>
+        </section>
+      </div>
+    </>
   );
 }
