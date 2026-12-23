@@ -17,19 +17,19 @@ function validateForm(data: FormState): Partial<FormState> {
   const errors: Partial<FormState> = {};
 
   if (!data.name.trim()) {
-    errors.name = "Name is required";
+    errors.name = "Enter your name";
   }
 
   if (!data.email.trim()) {
-    errors.email = "Email is required";
+    errors.email = "Enter your email address";
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    errors.email = "Please enter a valid email address";
+    errors.email = "Enter an email address like name@example.com";
   }
 
   if (!data.message.trim()) {
-    errors.message = "Message is required";
+    errors.message = "Write a message";
   } else if (data.message.trim().length < 10) {
-    errors.message = "Message must be at least 10 characters";
+    errors.message = "Write at least 10 characters";
   }
 
   return errors;
@@ -81,7 +81,7 @@ export function useContactForm() {
 
       setFormStatus({
         type: "success",
-        message: "Thanks for reaching out! I'll get back to you soon.",
+        message: "Message sent. I will reply by email.",
       });
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {

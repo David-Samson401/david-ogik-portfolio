@@ -1,20 +1,31 @@
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
   id: string;
-  title: string;
-  description: string;
-  longDescription?: string;
-  image: string;
-  tags: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  featured: boolean;
+  name: string;
+  /** What it is, in a few words */
+  kind: string;
+  summary: string;
   year: number;
-  role: "Sole Developer" | "Lead Frontend" | "Collaborator";
-  metrics?: {
-    lighthouse?: number;
-    users?: string;
-    performance?: string;
-  };
-  challenges?: string[];
-  solutions?: string[];
+  role: string;
+  stack: string[];
+  image: ProjectImage;
+  gallery?: (ProjectImage & { caption: string })[];
+  /** Leave out while the repository is private: visitors would get a 404 */
+  codeUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  sections: { heading: string; text: string[] }[];
+}
+
+export interface EarlierProject {
+  name: string;
+  summary: string;
+  codeUrl: string;
+  liveUrl: string;
 }

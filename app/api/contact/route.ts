@@ -33,19 +33,19 @@ export async function POST(request: NextRequest) {
       const { Resend } = await import("resend");
       const resend = new Resend(process.env.RESEND_API_KEY);
 
-      await resend.emails.send({
+      const { error } = await resend.emails.send({
         from: "Portfolio Contact <onboarding@resend.dev>",
         to: ["divokorino284@gmail.com"],
         replyTo: email,
         subject: `New Contact from ${name}`,
-        html: `
-          <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Message:</strong></p>
-          <p style="white-space: pre-wrap;">${message}</p>
-        `,
+        // Plain text, so nothing a visitor types is read as HTML
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
       });
+      // Resend returns errors instead of throwing them
+      if (error) throw new Error(error.message);
+    } else if (process.env.NODE_ENV === "production") {
+      // Never tell a visitor their message was sent when it wasn't
+      throw new Error("RESEND_API_KEY is not set");
     } else {
       // Fallback: log to console in development
       console.log("=".repeat(50));
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
     console.error("Contact form error:", error);
 
     return NextResponse.json(
-      { error: "Failed to process your request. Please try again." },
+      { error: "Your message wasn't sent. Try again later, or message me on LinkedIn." },
       { status: 500 },
     );
   }
