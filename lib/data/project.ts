@@ -1,6 +1,6 @@
 import { Project } from "@/types/project";
 
-/** Ordered as they appear on the site. The first two get full-width features on the homepage. */
+/** Ordered as they appear on the site. The homepage gives the first two their own sections. */
 export const projects: Project[] = [
   {
     id: "sixfold",
@@ -16,7 +16,7 @@ export const projects: Project[] = [
     year: 2026,
     liveUrl: "https://sixfold-burger.vercel.app/",
     githubUrl: "https://github.com/David-Samson401/sixfold-burger",
-    colors: { background: "#230B07", text: "#FBEDE2" },
+    tint: "#1b0f0c",
     details: [
       {
         heading: "Models built from scripts",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     year: 2026,
     liveUrl: "https://nyumba-find.vercel.app",
     githubUrl: "https://github.com/David-Samson401/nyumba-find",
-    colors: { background: "#A33E19", text: "#FFFFFF" },
+    tint: "#f1e6df",
     details: [
       {
         heading: "Filters that match how people choose",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     year: 2026,
     liveUrl: "https://aurelia-farms.vercel.app",
     githubUrl: "https://github.com/David-Samson401/aurelia-farms",
-    colors: { background: "#0C3726", text: "#F6EFD9" },
+    tint: "#dfe8e1",
     details: [
       {
         heading: "Three moods from one photo",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     year: 2025,
     liveUrl: "https://next-crash-project-m6f5.vercel.app/",
     githubUrl: "https://github.com/David-Samson401/DevEvents",
-    colors: { background: "#062A30", text: "#E3F6F4" },
+    tint: "#dbe6e8",
     details: [
       {
         heading: "Bookings are checked before they're saved",

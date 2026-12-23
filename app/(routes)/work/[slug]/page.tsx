@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProjectLinks from "@/components/projects/ProjectLinks";
+import ProjectCard from "@/components/projects/ProjectCard";
 import { projects } from "@/lib/data/project";
 
 interface ProjectPageProps {
@@ -32,89 +31,93 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <section
-        style={{
-          background: project.colors.background,
-          color: project.colors.text,
-        }}
-      >
-        <div className="shell py-12 sm:py-20">
-          <h1 className="display text-[clamp(2.5rem,8vw,6.5rem)]">
-            {project.title}
-          </h1>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <p className="max-w-[44ch] text-xl leading-snug sm:text-2xl">
+      <article>
+        <header className="shell pt-[clamp(4rem,9vw,8rem)]">
+          <h1 className="title-xl rise">{project.title}</h1>
+          <div
+            className="rise mt-6 grid gap-8 md:grid-cols-[1fr_auto] md:items-end"
+            style={{ "--delay": "80ms" } as React.CSSProperties}
+          >
+            <p className="max-w-[46ch] text-lg text-soft sm:text-xl">
               {project.summary}
             </p>
-            <ProjectLinks project={project} />
+            <div className="flex flex-wrap gap-3">
+              <a href={project.liveUrl} className="button button-dark">
+                Visit site
+              </a>
+              {project.githubUrl ? (
+                <a href={project.githubUrl} className="button button-quiet">
+                  See the code
+                </a>
+              ) : null}
+            </div>
           </div>
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            width={1800}
-            height={1125}
-            priority
-            sizes="(max-width: 1344px) 92vw, 1232px"
-            className="mt-12 h-auto w-full rounded-lg"
-          />
-        </div>
-      </section>
-
-      <div className="shell grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_2fr] lg:gap-20">
-        <dl className="space-y-6">
-          <div>
-            <dt className="text-soft">Year</dt>
-            <dd className="font-semibold">{project.year}</dd>
-          </div>
-          <div>
-            <dt className="text-soft">Built with</dt>
-            <dd>
-              <ul className="font-semibold">
-                {project.stack.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        </dl>
-
-        <div className="max-w-[68ch]">
-          <p className="text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
-            {project.intro}
-          </p>
-          {project.detailImage ? (
+          <div
+            className="rise mt-[clamp(2.5rem,5vw,4.5rem)] rounded-2xl p-[clamp(1rem,5vw,4.5rem)]"
+            style={
+              { background: project.tint, "--delay": "180ms" } as React.CSSProperties
+            }
+          >
             <Image
-              src={project.detailImage.src}
-              alt={project.detailImage.alt}
+              src={project.image}
+              alt={project.imageAlt}
               width={1800}
               height={1125}
-              sizes="(max-width: 1024px) 92vw, 700px"
-              className="mt-12 h-auto w-full rounded-lg"
+              priority
+              sizes="(max-width: 1280px) 88vw, 1050px"
+              className="h-auto w-full rounded-xl"
             />
-          ) : null}
-          {project.details.map((detail) => (
-            <section key={detail.heading} className="mt-12">
-              <h2 className="text-2xl font-bold leading-tight tracking-tight">
-                {detail.heading}
-              </h2>
-              <p className="mt-3 text-lg text-soft">{detail.body}</p>
-            </section>
-          ))}
-        </div>
-      </div>
+          </div>
+        </header>
 
-      <Link
-        href={`/work/${next.id}`}
-        className="group block focus-visible:-outline-offset-8"
-        style={{ background: next.colors.background, color: next.colors.text }}
-      >
-        <span className="shell block py-14 sm:py-20">
-          <span className="block text-lg">Next project</span>
-          <span className="display mt-2 block text-4xl decoration-4 underline-offset-8 group-hover:underline sm:text-6xl">
-            {next.title}
-          </span>
-        </span>
-      </Link>
+        <div className="section shell grid gap-12 lg:grid-cols-[3fr_7fr] lg:gap-20">
+          <dl className="grid grid-cols-2 content-start gap-8 lg:sticky lg:top-28 lg:grid-cols-1 lg:self-start">
+            <div>
+              <dt className="text-soft">Year</dt>
+              <dd className="mt-1 font-medium">{project.year}</dd>
+            </div>
+            <div>
+              <dt className="text-soft">Built with</dt>
+              <dd className="mt-1">
+                <ul className="space-y-1 font-medium">
+                  {project.stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+
+          <div className="max-w-[44rem]">
+            <p className="text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+              {project.intro}
+            </p>
+            {project.detailImage ? (
+              <Image
+                src={project.detailImage.src}
+                alt={project.detailImage.alt}
+                width={1800}
+                height={1125}
+                sizes="(max-width: 1024px) 90vw, 704px"
+                className="mt-14 h-auto w-full rounded-xl border border-line"
+              />
+            ) : null}
+            {project.details.map((detail) => (
+              <section key={detail.heading} className="mt-14">
+                <h2 className="title-md">{detail.heading}</h2>
+                <p className="mt-3 text-lg text-soft">{detail.body}</p>
+              </section>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <aside className="border-t border-line">
+        <div className="section shell grid gap-10 md:grid-cols-[5fr_7fr] md:gap-16">
+          <h2 className="title-lg">Next project</h2>
+          <ProjectCard project={next} />
+        </div>
+      </aside>
     </>
   );
 }

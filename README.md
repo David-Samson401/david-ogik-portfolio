@@ -21,8 +21,8 @@ The contact form sends email through [Resend](https://resend.com). Put your key 
 
 - `lib/data/project.ts`: the projects, their text, colours and links
 - `lib/site.ts`: email, social links and the site address
-- `components/home/Burger.tsx`: the burger on the homepage, using art from [Sixfold](https://github.com/David-Samson401/sixfold-burger)
+- `components/home/SixfoldStage.tsx`: the burger that comes apart as you scroll, using art from [Sixfold](https://github.com/David-Samson401/sixfold-burger)
 - `app/globals.css`: colours, type and shared styles
 - `public/images/projects/`: project screenshots
 
-Built with Next.js, React, TypeScript and Tailwind CSS.
+Built with Next.js, React, TypeScript, Tailwind CSS and Motion.

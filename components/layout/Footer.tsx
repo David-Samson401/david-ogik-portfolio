@@ -1,35 +1,28 @@
-import Link from "next/link";
 import { site } from "@/lib/site";
+
+const links = [
+  { label: "GitHub", href: site.github },
+  { label: "LinkedIn", href: site.linkedin },
+  { label: "Resume", href: site.resume },
+  { label: "Email", href: `mailto:${site.email}` },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
-      <div className="shell grid gap-10 py-14 sm:py-20 md:grid-cols-[1fr_auto] md:items-end">
-        <div>
-          <p className="display text-3xl sm:text-5xl">Have something to build?</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="link mt-5 inline-block break-all text-lg text-mango sm:text-xl"
-          >
-            {site.email}
-          </a>
-        </div>
-        <ul className="flex flex-wrap gap-x-7 gap-y-1 font-semibold">
-          <li>
-            <a href={site.github} className="inline-block py-2 hover:underline">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href={site.linkedin} className="inline-block py-2 hover:underline">
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <Link href="/contact" className="inline-block py-2 hover:underline">
-              Contact form
-            </Link>
-          </li>
+    <footer className="border-t border-line">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-3 py-8 text-soft">
+        <p>David Ogik, Nairobi</p>
+        <ul className="flex flex-wrap gap-x-7">
+          {links.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-ink"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </footer>

@@ -3,7 +3,7 @@
 import { useContactForm } from "@/hooks/useContactForm";
 
 const fieldClass =
-  "mt-2 block w-full rounded-md border-2 bg-white px-4 py-3 text-base focus:border-grape focus:outline-none focus:ring-2 focus:ring-grape";
+  "mt-2 block w-full rounded-xl border bg-white px-4 py-3 text-base transition-colors duration-200 hover:border-ink focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine";
 
 const fields = [
   { name: "name", label: "Your name", type: "text", autoComplete: "name" },
@@ -29,12 +29,12 @@ export default function ContactForm() {
           required: true,
           "aria-invalid": Boolean(error),
           "aria-describedby": error ? `${name}-error` : undefined,
-          className: `${fieldClass} ${error ? "border-danger" : "border-[#8a839c]"}`,
+          className: `${fieldClass} ${error ? "border-danger" : "border-[#7f8a94]"}`,
         };
 
         return (
           <div key={name}>
-            <label htmlFor={name} className="font-semibold">
+            <label htmlFor={name} className="font-medium">
               {label}
             </label>
             {type === "textarea" ? (
@@ -54,14 +54,14 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="button cursor-pointer bg-ink text-white hover:underline disabled:cursor-default disabled:opacity-70"
+        className="button button-dark cursor-pointer disabled:cursor-default disabled:opacity-70"
       >
         {sending ? "Sending message" : "Send message"}
       </button>
 
       <p
         role="status"
-        className={`font-semibold ${formStatus.type === "error" ? "text-danger" : "text-leaf"}`}
+        className={`font-medium ${formStatus.type === "error" ? "text-danger" : "text-pine"}`}
       >
         {formStatus.message}
       </p>

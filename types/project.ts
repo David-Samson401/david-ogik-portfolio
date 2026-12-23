@@ -14,7 +14,7 @@ export interface Project {
   liveUrl: string;
   /** Leave out while the repository is private. */
   githubUrl?: string;
-  /** The project's own colours, used for its band on every page. */
-  colors: { background: string; text: string };
+  /** Background behind the project's screenshot. */
+  tint: string;
   details: { heading: string; body: string }[];
 }
