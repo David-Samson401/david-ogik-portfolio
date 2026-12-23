@@ -1,35 +1,57 @@
 import type { Metadata } from "next";
-import ContactForm from "@/components/sections/contact/ContactForm";
+import ContactForm from "@/components/contact/ContactForm";
+import CopyEmail from "@/components/contact/CopyEmail";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact | David Ogik",
+  title: "Contact",
   description:
-    "Get in touch with David Ogik, frontend developer open to freelance, full time, and contract opportunities. Based in Kenya, working with teams worldwide.",
+    "Get in touch with David Ogik, a frontend developer in Nairobi open for collaboration and work.",
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen">
-      {/* Header */}
-      <section className="relative isolate overflow-hidden border-b border-border/60 pt-14 sm:pt-20 pb-10 sm:pb-14">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-primary/3 blur-[100px]" />
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-primary">Get in Touch</p>
-          <h1 className="mt-2 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-            Let&apos;s Connect
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            Interested in working together? Reach out through any of these
-            channels. I&apos;m always excited to discuss new projects and
-            opportunities.
-          </p>
-        </div>
+    <>
+      <section className="shell pt-[clamp(4rem,9vw,8rem)]">
+        <h1 className="title-xl rise">Get in touch</h1>
+        <p
+          className="rise mt-6 max-w-[46ch] text-lg text-soft sm:text-xl"
+          style={{ "--delay": "80ms" } as React.CSSProperties}
+        >
+          I&apos;m open for collaboration and work. Tell me what
+          you&apos;re building and where I could help.
+        </p>
       </section>
 
-      <ContactForm />
-    </main>
+      <div className="shell grid gap-16 pb-[clamp(5rem,10vw,9rem)] pt-[clamp(3rem,6vw,5rem)] lg:grid-cols-[3fr_2fr] lg:gap-24">
+        <section aria-labelledby="form-title">
+          <h2 id="form-title" className="title-md">
+            Send a message
+          </h2>
+          <ContactForm />
+        </section>
+
+        <section aria-labelledby="elsewhere-title" className="text-lg">
+          <h2 id="elsewhere-title" className="title-md">
+            Or reach me directly
+          </h2>
+          <a href={`mailto:${site.email}`} className="link mt-6 inline-block break-all">
+            {site.email}
+          </a>
+          <CopyEmail />
+          <ul className="mt-7 space-y-3">
+            <li>
+              <a href={site.linkedin} className="link inline-block">LinkedIn</a>
+            </li>
+            <li>
+              <a href={site.github} className="link inline-block">GitHub</a>
+            </li>
+          </ul>
+          <p className="mt-8 max-w-[40ch] text-soft">
+            I&apos;m in Nairobi (UTC+3) and usually reply within a day.
+          </p>
+        </section>
+      </div>
+    </>
   );
 }

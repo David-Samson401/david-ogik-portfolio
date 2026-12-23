@@ -1,54 +1,59 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import MotionSettings from "@/components/motion/MotionSettings";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "David Ogik is a frontend developer in Nairobi who builds web apps and 3D sites with React, Next.js and TypeScript.";
 
 export const metadata: Metadata = {
-  title: "David Ogik | Frontend Developer",
-  description:
-    "Mid level frontend developer with 4+ years of experience specializing in React, Next.js, and Tailwind CSS. Based in Kenya, building performant and accessible web applications.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "David Ogik, frontend developer in Nairobi",
+    template: "%s | David Ogik",
+  },
+  description,
   openGraph: {
-    title: "David Ogik | Frontend Developer",
-    description:
-      "Mid level frontend developer with 4+ years of experience specializing in React, Next.js, and Tailwind CSS.",
-    url: "https://david-ogik-portfolio-jjvb.vercel.app",
-    siteName: "David Ogik Portfolio",
+    siteName: "David Ogik",
     type: "website",
+    locale: "en",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "David Ogik | Frontend Developer",
-    description:
-      "Mid level frontend developer with 4+ years of experience specializing in React, Next.js, and Tailwind CSS.",
-  },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#dfe4e8" };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-        suppressHydrationWarning={true}
-      >
-        <Navbar />
-        {children}
-        <Footer />
+    <html lang="en" className={figtree.variable}>
+      <head>
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+      </head>
+      <body className="font-sans text-[1.0625rem] leading-relaxed antialiased">
+        <a
+          href="#main"
+          className="button button-dark sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:px-5"
+        >
+          Skip to content
+        </a>
+        <MotionSettings>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionSettings>
         <Analytics />
       </body>
     </html>

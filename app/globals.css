@@ -1,79 +1,204 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-paper: #dfe4e8;
+  --color-mist: #d1d8de;
+  --color-line: #c3ccd3;
+  --color-ink: #12171c;
+  --color-soft: #46505a;
+  --color-pine: #0f5b4a;
+  --color-danger: #b3261e;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
-  :root {
-    /* Base surfaces: deep indigo tinted blacks */
-    --background: hsl(225 30% 4%);
-    --foreground: hsl(210 40% 98%);
-    --card: hsl(225 25% 7%);
-    --card-foreground: hsl(210 40% 98%);
-    --popover: hsl(225 25% 9%);
-    --popover-foreground: hsl(210 40% 98%);
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
 
-    /* Primary accent: vibrant indigo */
-    --primary: hsl(243 75% 59%);
-    --primary-foreground: hsl(0 0% 100%);
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-    /* Secondary: muted navy */
-    --secondary: hsl(225 20% 12%);
-    --secondary-foreground: hsl(210 40% 90%);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 
-    /* Muted: surface variations */
-    --muted: hsl(225 20% 10%);
-    --muted-foreground: hsl(215 20% 60%);
+  p {
+    text-wrap: pretty;
+  }
 
-    /* Accent: cyan highlight for contrast */
-    --accent: hsl(180 85% 40%);
-    --accent-foreground: hsl(0 0% 100%);
+  :focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
 
-    /* Destructive */
-    --destructive: hsl(0 72% 51%);
-    --destructive-foreground: hsl(0 0% 100%);
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
 
-    /* Borders & inputs */
-    --border: hsl(225 18% 14%);
-    --input: hsl(225 18% 16%);
-    --ring: hsl(243 75% 59%);
-
-    /* Chart colors for metrics */
-    --chart-1: hsl(243 75% 59%);
-    --chart-2: hsl(180 85% 42%);
-    --chart-3: hsl(160 84% 48%);
-    --chart-4: hsl(38 92% 55%);
-    --chart-5: hsl(280 65% 60%);
-
-    /* Success green for metrics/lighthouse */
-    --success: hsl(160 84% 45%);
-    --success-foreground: hsl(0 0% 100%);
-    --warning: hsl(38 92% 50%);
-    --warning-foreground: hsl(0 0% 100%);
+  ::selection {
+    background: var(--color-pine);
+    color: #fff;
   }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Vertical rhythm between sections */
+  .section {
+    padding-block: clamp(5rem, 10vw, 9rem);
+  }
+
+  .title-xl {
+    font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  .title-lg {
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .title-md {
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.625rem 1.5rem;
+    font-weight: 560;
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      color 200ms,
+      transform 200ms;
+  }
+
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .button-dark {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .button-dark:hover {
+    background: var(--color-pine);
+  }
+
+  .button-quiet {
+    border-color: #8e9aa4;
+  }
+
+  .button-quiet:hover {
+    border-color: var(--color-ink);
+  }
+
+  .button-light {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .button-light:hover {
+    background: #e6ebe9;
+  }
+
+  /* The underline draws itself on hover */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+      no-repeat;
+    padding-bottom: 0.15em;
+    font-weight: 560;
+    transition: background-size 350ms var(--ease-settle);
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      animation: draw-line 450ms var(--ease-settle);
+    }
+  }
+
+  .rise {
+    animation: rise 900ms var(--ease-settle) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise,
+    .link:hover {
+      animation: none;
+    }
+  }
+
+  /* Swipes sideways too, without a visible scrollbar */
+  .strip {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* Sixfold: the page holds while scrolling takes the burger apart */
+  .stage-track {
+    height: 220vh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 5rem;
+    height: calc(100svh - 6rem);
+    min-height: 34rem;
+  }
+
+  @media (prefers-reduced-motion: reduce), (max-height: 660px) {
+    .stage-track {
+      height: auto;
+    }
+
+    .stage {
+      position: static;
+      height: auto;
+      min-height: 0;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    background-size: 0 1px;
+  }
 }

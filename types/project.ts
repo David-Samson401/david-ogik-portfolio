@@ -1,20 +1,20 @@
 export interface Project {
   id: string;
   title: string;
-  description: string;
-  longDescription?: string;
+  /** One sentence: what it is. */
+  summary: string;
+  /** A short paragraph for the case study opening. */
+  intro: string;
   image: string;
-  tags: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  featured: boolean;
+  imageAlt: string;
+  /** Extra screenshot shown inside the case study. */
+  detailImage?: { src: string; alt: string };
+  stack: string[];
   year: number;
-  role: "Sole Developer" | "Lead Frontend" | "Collaborator";
-  metrics?: {
-    lighthouse?: number;
-    users?: string;
-    performance?: string;
-  };
-  challenges?: string[];
-  solutions?: string[];
+  liveUrl: string;
+  /** Leave out while the repository is private. */
+  githubUrl?: string;
+  /** Background behind the project's screenshot. */
+  tint: string;
+  details: { heading: string; body: string }[];
 }

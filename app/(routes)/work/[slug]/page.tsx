@@ -1,303 +1,123 @@
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import {
-  ArrowLeft,
-  ExternalLink,
-  Github,
-  AlertTriangle,
-  CheckCircle,
-} from "lucide-react";
+import { notFound } from "next/navigation";
+import ProjectCard from "@/components/projects/ProjectCard";
 import { projects } from "@/lib/data/project";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.id,
-  }));
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.id }));
 }
 
-export async function generateMetadata({ params }: ProjectPageProps) {
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.id === slug);
-
-  if (!project) {
-    return { title: "Project Not Found" };
-  }
-
-  return {
-    title: `${project.title} | David Ogik`,
-    description: project.description,
-  };
+  if (!project) return { title: "Project not found" };
+  return { title: project.title, description: project.summary };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = projects.find((p) => p.id === slug);
+  const index = projects.findIndex((p) => p.id === slug);
+  if (index === -1) notFound();
 
-  if (!project) {
-    notFound();
-  }
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
 
   return (
-    <main className="min-h-screen">
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-border/60 pt-14 sm:pt-20 pb-10 sm:pb-14">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-primary/3 blur-[120px]" />
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Back link */}
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8 group"
+    <>
+      <article>
+        <header className="shell pt-[clamp(4rem,9vw,8rem)]">
+          <h1 className="title-xl rise">{project.title}</h1>
+          <div
+            className="rise mt-6 grid gap-8 md:grid-cols-[1fr_auto] md:items-end"
+            style={{ "--delay": "80ms" } as React.CSSProperties}
           >
-            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
-            Back to all projects
-          </Link>
+            <p className="max-w-[46ch] text-lg text-soft sm:text-xl">
+              {project.summary}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href={project.liveUrl} className="button button-dark">
+                Visit site
+              </a>
+              {project.githubUrl ? (
+                <a href={project.githubUrl} className="button button-quiet">
+                  See the code
+                </a>
+              ) : null}
+            </div>
+          </div>
+          <div
+            className="rise mt-[clamp(2.5rem,5vw,4.5rem)] rounded-2xl p-[clamp(1rem,5vw,4.5rem)]"
+            style={
+              { background: project.tint, "--delay": "180ms" } as React.CSSProperties
+            }
+          >
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              width={1800}
+              height={1125}
+              priority
+              sizes="(max-width: 1280px) 88vw, 1050px"
+              className="h-auto w-full rounded-xl"
+            />
+          </div>
+        </header>
 
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Info */}
+        <div className="section shell grid gap-12 lg:grid-cols-[3fr_7fr] lg:gap-20">
+          <dl className="grid grid-cols-2 content-start gap-8 lg:sticky lg:top-28 lg:grid-cols-1 lg:self-start">
             <div>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground mb-4">
-                <span>{project.year}</span>
-                <span className="h-1 w-1 rounded-full bg-muted-foreground/40" />
-                <span>{project.role}</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">
-                {project.title}
-              </h1>
-
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                {project.longDescription || project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-8">
-                {project.tags.map((tag) => (
-                  <Badge key={tag} variant="secondary">
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                {project.liveUrl && (
-                  <Link
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button size="lg">
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      Live Demo
-                    </Button>
-                  </Link>
-                )}
-                {project.githubUrl && (
-                  <Link
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button size="lg" variant="outline">
-                      <Github className="mr-2 h-4 w-4" />
-                      View Code
-                    </Button>
-                  </Link>
-                )}
-              </div>
+              <dt className="text-soft">Year</dt>
+              <dd className="mt-1 font-medium">{project.year}</dd>
             </div>
+            <div>
+              <dt className="text-soft">Built with</dt>
+              <dd className="mt-1">
+                <ul className="space-y-1 font-medium">
+                  {project.stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
 
-            {/* Image */}
-            <div className="relative aspect-video rounded-2xl overflow-hidden border border-border/60 shadow-2xl">
+          <div className="max-w-[44rem]">
+            <p className="text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+              {project.intro}
+            </p>
+            {project.detailImage ? (
               <Image
-                src={project.image}
-                alt={`${project.title} screenshot`}
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                src={project.detailImage.src}
+                alt={project.detailImage.alt}
+                width={1800}
+                height={1125}
+                sizes="(max-width: 1024px) 90vw, 704px"
+                className="mt-14 h-auto w-full rounded-xl border border-line"
               />
-            </div>
+            ) : null}
+            {project.details.map((detail) => (
+              <section key={detail.heading} className="mt-14">
+                <h2 className="title-md">{detail.heading}</h2>
+                <p className="mt-3 text-lg text-soft">{detail.body}</p>
+              </section>
+            ))}
           </div>
         </div>
-      </section>
+      </article>
 
-      {/* Challenges */}
-      {project.challenges && project.challenges.length > 0 && (
-        <section className="py-12 sm:py-16 border-b border-border/60">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8">
-              <p className="text-sm font-medium text-warning mb-2">Challenges</p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Challenges Faced
-              </h2>
-              <p className="mt-2 text-muted-foreground">
-                Key obstacles that shaped the development process
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-5">
-              {project.challenges.map((challenge, index) => (
-                <div
-                  key={index}
-                  className="group rounded-xl border border-border/60 bg-card p-5 transition-all hover:border-warning/30 hover:shadow-md"
-                >
-                  <div className="flex gap-4">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-warning/10 text-warning">
-                      <AlertTriangle className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-foreground mb-1">
-                        Challenge {index + 1}
-                      </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {challenge}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Solutions */}
-      {project.solutions && project.solutions.length > 0 && (
-        <section className="relative py-12 sm:py-16 overflow-hidden">
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-success/5 via-transparent to-transparent" />
-
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8">
-              <p className="text-sm font-medium text-success mb-2">Solutions</p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Solutions Implemented
-              </h2>
-              <p className="mt-2 text-muted-foreground">
-                How I tackled each challenge with effective solutions
-              </p>
-            </div>
-
-            <div className="grid lg:grid-cols-2 gap-8">
-              <div className="space-y-4">
-                {project.solutions.map((solution, index) => (
-                  <div
-                    key={index}
-                    className="flex gap-4 rounded-xl border border-border/60 bg-card p-5 transition-all hover:border-success/30 hover:shadow-md"
-                  >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
-                      <CheckCircle className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-foreground mb-1">
-                        Solution {index + 1}
-                      </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {solution}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Code snippet */}
-              <div className="rounded-2xl border border-border/60 bg-[#0A0B10] p-5 overflow-hidden">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="flex gap-1.5">
-                    <div className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-warning/70" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-success/70" />
-                  </div>
-                  <span className="text-[11px] text-muted-foreground ml-2 font-mono">
-                    tokenManager.ts
-                  </span>
-                </div>
-                <pre className="text-xs overflow-x-auto">
-                  <code className="text-muted-foreground">
-                    {`class TokenManager {
-  private token: string | null = null;
-  private expiresAt: number = 0;
-  private refreshPromise: Promise<string> | null = null;
-
-  async getToken(): Promise<string> {
-    if (this.token && Date.now() < this.expiresAt) {
-      return this.token;
-    }
-
-    if (!this.refreshPromise) {
-      this.refreshPromise = this.refresh();
-    }
-
-    return this.refreshPromise;
-  }
-
-  private async refresh(): Promise<string> {
-    const response = await fetch('/api/oauth/token');
-    const { access_token, expires_in } = await response.json();
-    
-    this.token = access_token;
-    this.expiresAt = Date.now() + (expires_in * 1000) - 60000;
-    this.refreshPromise = null;
-    
-    return this.token;
-  }
-}`}
-                  </code>
-                </pre>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Metrics */}
-      {project.metrics && (
-        <section className="py-12 sm:py-16 border-t border-border/60">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-md">
-              <div className="rounded-2xl border border-border/60 bg-card p-6">
-                <h2 className="text-lg font-semibold text-foreground mb-4">
-                  Key Metrics
-                </h2>
-                <dl className="space-y-3">
-                  {project.metrics.lighthouse && (
-                    <div className="flex justify-between items-center">
-                      <dt className="text-muted-foreground text-sm">Lighthouse</dt>
-                      <dd className="font-semibold text-success">
-                        {project.metrics.lighthouse}/100
-                      </dd>
-                    </div>
-                  )}
-                  {project.metrics.users && (
-                    <div className="flex justify-between items-center">
-                      <dt className="text-muted-foreground text-sm">Users</dt>
-                      <dd className="font-medium text-foreground">
-                        {project.metrics.users}
-                      </dd>
-                    </div>
-                  )}
-                  {project.metrics.performance && (
-                    <div className="flex justify-between items-center">
-                      <dt className="text-muted-foreground text-sm">Performance</dt>
-                      <dd className="font-medium text-foreground">
-                        {project.metrics.performance}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-    </main>
+      <aside className="border-t border-line">
+        <div className="section shell grid gap-10 md:grid-cols-[5fr_7fr] md:gap-16">
+          <h2 className="title-lg">Next project</h2>
+          <ProjectCard project={next} />
+        </div>
+      </aside>
+    </>
   );
 }

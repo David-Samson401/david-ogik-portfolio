@@ -1,32 +1,14 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://david-ogik-portfolio-jjvb.vercel.app";
+import { projects } from "@/lib/data/project";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/work`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.7,
-    },
+  const paths = [
+    "",
+    "/work",
+    ...projects.map((project) => `/work/${project.id}`),
+    "/about",
+    "/contact",
   ];
+  return paths.map((path) => ({ url: `${site.url}${path}` }));
 }

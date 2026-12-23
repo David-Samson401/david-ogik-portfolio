@@ -1,35 +1,42 @@
 import type { Metadata } from "next";
-import WorkFilter from "@/components/sections/work/WorkFilter";
+import ContactPanel from "@/components/layout/ContactPanel";
+import ProjectCard from "@/components/projects/ProjectCard";
+import { projects } from "@/lib/data/project";
 
 export const metadata: Metadata = {
-  title: "Projects | David Ogik",
+  title: "Work",
   description:
-    "A collection of frontend projects by David Ogik, from production React applications to experimental side projects built with Next.js, TypeScript, and Tailwind CSS.",
+    "Four projects by David Ogik: a 3D burger site, a rental platform for Kenya, a farm landing page and a developer events site.",
 };
 
 export default function WorkPage() {
   return (
-    <main className="min-h-screen">
-      {/* Header */}
-      <section className="relative isolate overflow-hidden border-b border-border/60 pt-14 sm:pt-20 pb-10 sm:pb-14">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-primary/3 blur-[100px]" />
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-primary">Portfolio</p>
-          <h1 className="mt-2 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-            My Work
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-            A collection of projects I&apos;ve built, from production
-            applications to experimental side projects. Each one taught me
-            something new.
-          </p>
-        </div>
+    <>
+      <section className="shell pb-[clamp(3rem,6vw,5rem)] pt-[clamp(4rem,9vw,8rem)]">
+        <h1 className="title-xl rise">Work</h1>
+        <p
+          className="rise mt-6 max-w-[46ch] text-lg text-soft sm:text-xl"
+          style={{ "--delay": "80ms" } as React.CSSProperties}
+        >
+          Four projects, with notes on how each one was built and links to try
+          them yourself.
+        </p>
       </section>
-
-      <WorkFilter />
-    </main>
+      <section
+        aria-label="Projects"
+        className="shell grid gap-x-8 gap-y-16 pb-[clamp(5rem,10vw,9rem)] md:grid-cols-2 lg:gap-y-24"
+      >
+        {projects.map((project, index) => (
+          <div
+            key={project.id}
+            className="rise"
+            style={{ "--delay": `${160 + index * 80}ms` } as React.CSSProperties}
+          >
+            <ProjectCard project={project} headingLevel="h2" />
+          </div>
+        ))}
+      </section>
+      <ContactPanel />
+    </>
   );
 }
