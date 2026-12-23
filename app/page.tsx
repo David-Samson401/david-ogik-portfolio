@@ -14,7 +14,7 @@ export default function Home() {
         <div className="self-center pt-6 lg:pb-24 lg:pt-0">
           <h1 className="title">Frontend developer who knows what every layer does</h1>
           <p className="mt-7 max-w-[34rem] text-lg text-ink-soft sm:text-xl">
-            I&apos;m David, an electrical engineer turned frontend developer in Nairobi. I work at
+            I&apos;m David, an electrical engineer turned frontend developer in Nairobi. I work at{" "}
             <span className="whitespace-nowrap">V-Squared</span> Networks under Nautix AI, and I build with React, Next.js and TypeScript.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
