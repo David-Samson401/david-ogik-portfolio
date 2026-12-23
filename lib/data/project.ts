@@ -50,7 +50,7 @@ export const projects: Project[] = [
     year: 2026,
     liveUrl: "https://nyumba-find.vercel.app",
     githubUrl: "https://github.com/David-Samson401/nyumba-find",
-    tint: "#f1e6df",
+    tint: "#dcc8bb",
     details: [
       {
         heading: "Filters that match how people choose",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     year: 2026,
     liveUrl: "https://aurelia-farms.vercel.app",
     githubUrl: "https://github.com/David-Samson401/aurelia-farms",
-    tint: "#dfe8e1",
+    tint: "#b5c9bb",
     details: [
       {
         heading: "Three moods from one photo",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     year: 2025,
     liveUrl: "https://next-crash-project-m6f5.vercel.app/",
     githubUrl: "https://github.com/David-Samson401/DevEvents",
-    tint: "#dbe6e8",
+    tint: "#aec5cc",
     details: [
       {
         heading: "Bookings are checked before they're saved",

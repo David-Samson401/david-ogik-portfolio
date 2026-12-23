@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #ffffff;
-  --color-mist: #f4f6f7;
-  --color-line: #e2e6e9;
+  --color-paper: #dfe4e8;
+  --color-mist: #d1d8de;
+  --color-line: #c3ccd3;
   --color-ink: #12171c;
-  --color-soft: #57616b;
+  --color-soft: #46505a;
   --color-pine: #0f5b4a;
   --color-danger: #b3261e;
   --font-sans: var(--font-figtree), system-ui, sans-serif;
@@ -116,7 +116,7 @@
   }
 
   .button-quiet {
-    border-color: #c9d0d5;
+    border-color: #8e9aa4;
   }
 
   .button-quiet:hover {
