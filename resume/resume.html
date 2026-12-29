@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Source for public/David-Ogik-Resume.pdf. Edit this, then run resume/build.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>David Ogik - Fullstack Engineer (Frontend Focused)</title>
+<meta name="author" content="David Ogik">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=block">
+<style>
+  @page { size: A4; margin: 12mm 17mm 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 400 9.6pt/1.36 Figtree, Arial, sans-serif; color: #12171c; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 25pt; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+  .role { font-size: 12pt; font-weight: 500; color: #0f5b4a; margin-top: 1mm; }
+  .contact { margin-top: 2.5mm; color: #46505a; }
+  .contact span { white-space: nowrap; margin-right: 5mm; }
+  h2 { font-size: 12pt; font-weight: 600; color: #0f5b4a; margin: 3.1mm 0 1mm; padding-top: 2mm; border-top: 0.3mm solid #c3ccd3; }
+  h3 { font-size: 10.2pt; font-weight: 600; }
+  .row { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+  .date, .stack { color: #46505a; }
+  .date { white-space: nowrap; }
+  .item { break-inside: avoid; }
+  .item + .item { margin-top: 1.9mm; }
+  ul { padding-left: 4mm; margin-top: 0.6mm; }
+  li { padding-left: 0.5mm; }
+  li::marker { color: #0f5b4a; }
+  .skills p { margin-top: 0.5mm; }
+  b { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>David Ogik</h1>
+  <p class="role">Fullstack Engineer (Frontend Focused)</p>
+  <p class="contact">
+    <span>Nairobi, Kenya</span>
+    <span><a href="mailto:divokorino284@gmail.com">divokorino284@gmail.com</a></span>
+    <span><a href="tel:+254112846280">+254 112 846280</a></span><br>
+    <span><a href="https://david-ogik-portfolio.vercel.app/">david-ogik-portfolio.vercel.app</a></span>
+    <span><a href="https://github.com/David-Samson401">github.com/David-Samson401</a></span>
+    <span><a href="https://www.linkedin.com/in/david-ogik-dev/">linkedin.com/in/david-ogik-dev</a></span>
+  </p>
+</header>
+
+<h2>Profile</h2>
+<p>Fullstack engineer at Nautix AI, focused on the frontend. I build web apps and 3D sites with React, Next.js and TypeScript, and have been building for the web since 2021. I came from electrical engineering and still work the same way: understand the system, find the weak point, fix it.</p>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="row"><h3>Fullstack Engineer (Frontend Focused), Nautix AI</h3><span class="date">Apr 2026 - Present</span></div>
+</div>
+<div class="item">
+  <div class="row"><h3>Frontend Developer, Independent Projects</h3><span class="date">Sept 2021 - Present</span></div>
+  <ul>
+    <li>Design, build and deploy my own web apps and sites, from database and permissions to interface and animation.</li>
+    <li>Plan for slower connections, small screens, keyboard use and visitors who turn animations off.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="row"><h3><a href="https://nyumba-find.vercel.app">NyumbaFind</a></h3><span class="date"><a href="https://nyumba-find.vercel.app">nyumba-find.vercel.app</a></span></div>
+  <p class="stack">Next.js, TypeScript, Supabase, Leaflet, Tailwind CSS</p>
+  <ul>
+    <li>Rental site for Kenya where tenants search listings and message landlords directly, without a broker.</li>
+    <li>Used database row level security so only a listing's owner can change or delete it.</li>
+    <li>Compressed photos on the user's device before upload, aiming for about 250 KB each, to save data.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><h3><a href="https://sixfold-burger.vercel.app/">Sixfold</a></h3><span class="date"><a href="https://sixfold-burger.vercel.app/">sixfold-burger.vercel.app</a></span></div>
+  <p class="stack">React, Three.js, GSAP, Blender, Vite</p>
+  <ul>
+    <li>Concept restaurant site with a 3D burger that comes apart, layer by layer, as you scroll.</li>
+    <li>Generated the 3D models with Python scripts in Blender, so any layer can be changed and rebuilt.</li>
+    <li>Built a 2D version for browsers that block WebGL, and still images for reduced motion.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><h3><a href="https://next-crash-project-m6f5.vercel.app/">DevEvents</a></h3><span class="date"><a href="https://next-crash-project-m6f5.vercel.app/">next-crash-project-m6f5.vercel.app</a></span></div>
+  <p class="stack">Next.js, TypeScript, MongoDB, Cloudinary, Cypress</p>
+  <ul>
+    <li>Full-stack site for finding, publishing and booking developer events, with poster uploads.</li>
+    <li>Wrote Cypress tests for browsing, booking, creating events, the API and responsive layouts.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><h3><a href="https://aurelia-farms.vercel.app">Aurelia Farms</a></h3><span class="date"><a href="https://aurelia-farms.vercel.app">aurelia-farms.vercel.app</a></span></div>
+  <p class="stack">Next.js, TypeScript, Tailwind CSS, Framer Motion, Radix UI</p>
+  <ul>
+    <li>Concept landing page for a poultry farm, with a hero that switches between three moods using one photo.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Frontend:</b> React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Zustand</p>
+  <p><b>Motion and 3D:</b> Three.js, GSAP, Framer Motion, Blender</p>
+  <p><b>Backend and data:</b> Supabase, PostgreSQL, MongoDB, REST APIs, OAuth2</p>
+  <p><b>Testing and release:</b> Cypress, Git, GitHub, Vercel</p>
+</div>
+
+<h2>Education</h2>
+<p><b>Diploma in Electrical and Electronics Engineering</b>, Bondo Technical Training Institute</p>
+
+<h2>Certifications</h2>
+<div class="row"><p><b>Frontend Development</b>, ALX Africa</p><span class="date">Sept 2025</span></div>
+<div class="row"><p><b>Professional Foundations</b>, ALX Africa</p><span class="date">Apr 2025</span></div>
+<div class="row"><p><b>AI Career Essentials</b>, ALX Africa</p><span class="date">Dec 2024</span></div>
+<p><b>JavaScript Algorithms and Data Structures</b>, freeCodeCamp</p>
+</body>
+</html>
